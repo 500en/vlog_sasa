@@ -109,6 +109,33 @@ kbd{background:var(--panel);border:1px solid var(--panel2);border-radius:3px;pad
 .gbtn:active{background:var(--panel2)}
 .tabx{margin-left:auto;padding:.15em .8em;border-radius:3px;cursor:pointer;background:var(--red);color:#2a1030}
 @media (prefers-reduced-motion:reduce){#dnext{animation:none}.bar>div{transition:none}}
+
+/* ===== タイトル画面（画像版） ===== */
+#title.ttl{display:block;padding:0;gap:0;text-align:left;background:#0b0d22 url(top01.png) 50% 18%/cover no-repeat}
+#title.ttl::before,#title.ttl::after{display:none}
+#title.ttl>.stage{position:absolute;z-index:1;top:0;bottom:0;left:50%;width:84.47cqw;transform:translateX(-50%)}
+.stage>*{position:absolute}
+.stage>img{display:block;height:auto;max-width:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.stage .ch{left:1%;top:10.8%;width:98%;filter:drop-shadow(0 0 1.4cqw rgba(190,120,255,.6));animation:tfloat 4.2s ease-in-out infinite}
+.stage .logo{left:8%;top:53.5%;width:84%;filter:drop-shadow(0 .6cqw 1cqw rgba(20,10,80,.55));animation:tfloat 4.2s ease-in-out -1.4s infinite}
+.stage .sub{left:0;width:100%;top:78.4%;margin:0;text-align:center;font:700 3.6cqw/1.5 var(--ui);letter-spacing:.04em;color:#fff;padding:.5cqw 0;background:linear-gradient(90deg,transparent,rgba(24,12,96,.78) 8%,rgba(24,12,96,.78) 92%,transparent);text-shadow:0 0 .5cqw #7a4cff,.2cqw 0 0 #2a1a7a,-.2cqw 0 0 #2a1a7a,0 .2cqw 0 #2a1a7a,0 -.2cqw 0 #2a1a7a}
+.stage .startbtn{left:15%;width:70%;top:80.6%;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 1.6cqw rgba(200,120,255,.85));animation:tpulse 1.7s ease-in-out infinite}
+.stage .startbtn img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.stage .startbtn:active{filter:brightness(1.25) drop-shadow(0 0 1.6cqw rgba(200,120,255,.85))}
+.stage .startbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:99px}
+.stage .bst{top:85.9%;transform:translateY(-50%);font-size:6cqw;line-height:1;color:#ffd36e;text-shadow:0 0 1cqw #ff9ecb,0 0 .3cqw #fff;animation:ttw 1.7s ease-in-out infinite}
+.stage .bst.l{left:2.5%}.stage .bst.r{right:2.5%;animation-delay:-.85s}
+.stage .links{left:0;width:100%;top:91.6%;display:flex;justify-content:center;align-items:center;gap:3cqw;font-size:3.4cqw}
+#title.ttl #cb,#title.ttl #howb{font:700 1em/1.2 var(--ui);min-width:0;border-radius:99px;padding:.45em 1.6em;cursor:pointer;touch-action:manipulation}
+#title.ttl #cb{color:#3a1d6e;background:linear-gradient(#ffe9a8,#ffc24d);border:2px solid #fff6d8;box-shadow:0 0 1.2cqw rgba(255,210,110,.7)}
+#title.ttl #howb{color:#fff;background:rgba(32,22,100,.78);border:2px solid #e6d4ff}
+.stage .sp{color:#fff;line-height:1;text-shadow:0 0 1cqw #cfa8ff,0 0 .4cqw #fff;animation:ttw 2.4s ease-in-out var(--d,0s) infinite;pointer-events:none}
+.stage .shoot{left:60%;top:3%;width:20cqw;height:.45cqw;border-radius:9px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(32deg);animation:tshoot 7s linear 1s infinite;pointer-events:none}
+@keyframes tfloat{50%{transform:translateY(-1.1cqw)}}
+@keyframes tpulse{50%{transform:scale(1.035)}}
+@keyframes ttw{50%{opacity:.25;transform:scale(.8)}}
+@keyframes tshoot{0%{opacity:0;transform:translate(0,0) rotate(32deg)}4%{opacity:1}14%{opacity:0;transform:translate(-14cqw,9cqw) rotate(32deg)}100%{opacity:0;transform:translate(-14cqw,9cqw) rotate(32deg)}}
+@media (prefers-reduced-motion:reduce){.stage .ch,.stage .logo,.stage .startbtn,.stage .bst,.stage .sp,.stage .shoot{animation:none}}
 </style>
 <div id="wrap">
 <div id="screen">
@@ -120,7 +147,16 @@ kbd{background:var(--panel);border:1px solid var(--panel2);border-radius:3px;pad
 <div id="menu" class="box" hidden><div id="tabs"></div><div id="mbody"></div></div>
 <div id="toast" class="box" hidden></div>
 <div id="topbtns"><button id="snd" class="snd" type="button" aria-label="サウンド切り替え">♪ ON</button><button id="btnMenu" class="gbtn" type="button" hidden>メニュー</button></div>
-<div id="title"><p class="q">魔王が倒されてから、長い年月が過ぎた。</p><h2>Vlogのさーさ</h2><span class="proto">プロトタイプ版</span><p class="sub">～忘れられた魔法と、終わらない旅～</p><div class="tchars"><img class="tsp" data-s="sasa" alt="さーさ"><img class="tsp u" data-s="urufu" alt="うるふ"></div><p class="quote">「今日も、知らない魔法を探しに行こう。」</p><div class="tbtns"><button class="big" id="start">旅に出る</button><p id="cont" hidden></p><button class="ghost" id="howb">あそびかた</button></div><p class="thint">タップで歩く ／ 人や物をタップで調べる</p><div id="how" hidden><h3>あそびかた</h3><div class="hb"><div><h4>▶ 移動と調べる（スマホ・タブレット）</h4><ul><li>地面をタップ：その場所まで歩きます。指を置いたままにすると追いかけます</li><li>人や物をタップ：近づいて、話したり調べたりします</li><li>敵をタップ：近づいて戦闘が始まります</li><li>会話中は画面をタップで次へ。選択肢はタップで決定</li></ul></div><div><h4>▶ メニュー</h4><ul><li>右上の「メニュー」で、魔法・思い出・旅の記録を見られます</li><li>「魔法」タブで「お菓子の魔法」を覚えていれば、タップして回復できます</li><li>右上の「♪」で音のON/OFF</li></ul></div><div><h4>▶ 戦闘</h4><ul><li>コマンドをタップして選びます（魔法・杖・対話・逃げる）</li><li>「記憶の魔法」で相手を知ると、「対話」で戦わずに解決できることがあります</li></ul></div><div><h4>▶ パソコン</h4><ul><li>移動：<kbd>↑↓←→</kbd> / <kbd>WASD</kbd>　クリックはタップと同じ</li><li>調べる・決定：<kbd>Z</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd></li><li>メニュー・戻る：<kbd>X</kbd> / <kbd>M</kbd> / <kbd>Esc</kbd></li></ul></div><p style="font-size:.9em">旅の記録は自動で保存されます。「つづきから」で再開できます。</p></div><button class="big" id="howx">とじる</button></div></div>
+<div id="title" class="ttl"><div class="stage">
+<span class="sp" style="left:10%;top:5%;font-size:4.5cqw;--d:0s">✦</span><span class="sp" style="left:84%;top:3%;font-size:5.5cqw;--d:.6s">✦</span><span class="sp" style="left:93%;top:16%;font-size:3cqw;--d:1.2s">✦</span><span class="sp" style="left:4%;top:31%;font-size:3.5cqw;--d:.9s">✦</span><span class="sp" style="left:91%;top:42%;font-size:4cqw;--d:1.7s">✦</span><span class="sp" style="left:6%;top:58%;font-size:3cqw;--d:.3s">✦</span><span class="sp" style="left:93%;top:72%;font-size:5cqw;--d:1.4s">✦</span><span class="sp" style="left:32%;top:9%;font-size:2.5cqw;--d:2s">✦</span>
+<i class="shoot"></i>
+<img class="ch" src="top02.png" alt="さーさ" draggable="false">
+<img class="logo" src="top03.png" alt="Vlogのさーさ" draggable="false">
+<p class="sub">―～忘れられた魔法と終わらない旅～―</p>
+<span class="bst l">★</span><span class="bst r">★</span>
+<button type="button" class="startbtn" id="start" aria-label="タップでスタート"><img src="start_button.png" alt="タップでスタート" draggable="false"></button>
+<div class="links"><span id="cont" hidden></span><button class="ghost" id="howb" type="button">あそびかた</button></div>
+</div><div id="how" hidden><h3>あそびかた</h3><div class="hb"><div><h4>▶ 移動と調べる（スマホ・タブレット）</h4><ul><li>地面をタップ：その場所まで歩きます。指を置いたままにすると追いかけます</li><li>人や物をタップ：近づいて、話したり調べたりします</li><li>敵をタップ：近づいて戦闘が始まります</li><li>会話中は画面をタップで次へ。選択肢はタップで決定</li></ul></div><div><h4>▶ メニュー</h4><ul><li>右上の「メニュー」で、魔法・思い出・旅の記録を見られます</li><li>「魔法」タブで「お菓子の魔法」を覚えていれば、タップして回復できます</li><li>右上の「♪」で音のON/OFF</li></ul></div><div><h4>▶ 戦闘</h4><ul><li>コマンドをタップして選びます（魔法・杖・対話・逃げる）</li><li>「記憶の魔法」で相手を知ると、「対話」で戦わずに解決できることがあります</li></ul></div><div><h4>▶ パソコン</h4><ul><li>移動：<kbd>↑↓←→</kbd> / <kbd>WASD</kbd>　クリックはタップと同じ</li><li>調べる・決定：<kbd>Z</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd></li><li>メニュー・戻る：<kbd>X</kbd> / <kbd>M</kbd> / <kbd>Esc</kbd></li></ul></div><p style="font-size:.9em">旅の記録は自動で保存されます。「つづきから」で再開できます。</p></div><button class="big" id="howx">とじる</button></div></div>
 </div>
 </div>
 <script>
@@ -850,9 +886,8 @@ async function openMenu(){
 // title / start / ending
 const titleHTML=$('#title').innerHTML;
 function showTitle(){
-  const t=$('#title');t.innerHTML=titleHTML;t.hidden=false;mode='title';$('#battle').hidden=true;$('#hud').hidden=true;
-  t.querySelectorAll('.tsp').forEach(i=>{i.src=(i.dataset.s==='sasa'?battleSasaImg:battleUfuruImg).src});
-  $('#howb').onclick=()=>{$('#how').hidden=false};$('#howx').onclick=()=>{$('#how').hidden=true};
+  const t=$('#title');t.innerHTML=titleHTML;t.className='ttl';t.hidden=false;mode='title';$('#battle').hidden=true;$('#hud').hidden=true;
+    $('#howb').onclick=()=>{$('#how').hidden=false};$('#howx').onclick=()=>{$('#how').hidden=true};
   const has=load();const st=$('#start');st.onclick=()=>startGame(true);
   if(has){const c=$('#cont');c.hidden=false;c.innerHTML='<button class="big" id="cb">つづきから</button>';$('#cb').onclick=()=>{S=has;S.luna=!!S.luna;startGame(false)}}
 }
@@ -875,7 +910,7 @@ async function ending(){
   if(S.luna){if(yrs()>=1){await say('うるふ','ねえ、さーさ。わたし、旅のあいだに背が伸びたんだよ。気づいてた？');await say('さーさ','……うん。ちょっとだけ、見上げるようになった。')}await say('うるふ','さーさ、泣いてる？');await say('さーさ','ううん。……ちょっとだけね。')}
   await say('','夜空には、昔と変わらない星々が輝いていた。さーさは帽子を直し、まだ知らない魔法と、まだ出会っていない人々を探して再び歩き始めた。');
   S.flags.end=1;save();await fadeTo(1);mode='title';
-  const t=$('#title');t.hidden=false;
+  const t=$('#title');t.hidden=false;t.classList.remove('ttl');
   t.innerHTML=`<p class="q">さーさの旅は、まだ終わらない。</p><h2>おしまい</h2><p>旅の長さ ${fmtElapsed()}（${dateStr()}）<br>集めた魔法 ${S.spells.length}/7　取り戻した記憶 ${S.gran.length}/5<br>出会った人 ${S.people.length}人　戦い ${S.wins||0}回／対話 ${S.peace||0}回</p><p>「長い長い旅の途中。忘れられない魔法に、もう一度出会う。」</p><button class="big" id="more">旅を続ける</button><button class="big" id="again" style="background:var(--pink)">はじめから</button>`;
   $('#more').onclick=()=>{t.hidden=true;mode='map';S.x=11;S.y=4;fadeA=0;save()};
   $('#again').onclick=()=>{fadeA=0;showTitle()};
