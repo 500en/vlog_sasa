@@ -136,6 +136,44 @@ kbd{background:var(--panel);border:1px solid var(--panel2);border-radius:3px;pad
 @keyframes ttw{50%{opacity:.25;transform:scale(.8)}}
 @keyframes tshoot{0%{opacity:0;transform:translate(0,0) rotate(32deg)}4%{opacity:1}14%{opacity:0;transform:translate(-14cqw,9cqw) rotate(32deg)}100%{opacity:0;transform:translate(-14cqw,9cqw) rotate(32deg)}}
 @media (prefers-reduced-motion:reduce){.stage .ch,.stage .logo,.stage .startbtn,.stage .bst,.stage .sp,.stage .shoot{animation:none}}
+/* ===== PWA：ゲーム画面を固定してページ全体のスクロールを防止 ===== */
+html,body{
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+body{
+  position:fixed;
+  inset:0;
+  padding:0;
+  touch-action:none;
+  -webkit-overflow-scrolling:auto;
+}
+#wrap{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  padding:
+    env(safe-area-inset-top,0px)
+    max(4px,env(safe-area-inset-right,0px))
+    env(safe-area-inset-bottom,0px)
+    max(4px,env(safe-area-inset-left,0px));
+}
+#screen{
+  flex:none;
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+}
+/* メニューなど、画面内の一覧だけは必要に応じてスクロール可能 */
+#mbody,#bcmd,.hb{
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+}
 </style>
 <div id="wrap">
 <div id="screen">
